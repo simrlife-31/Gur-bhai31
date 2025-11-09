@@ -1,0 +1,360 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2822
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Helvetica;}
+{\colortbl;\red255\green255\blue255;}
+{\*\expandedcolortbl;;}
+\paperw11900\paperh16840\margl1440\margr1440\vieww11520\viewh8400\viewkind0
+\pard\tx720\tx1440\tx2160\tx2880\tx3600\tx4320\tx5040\tx5760\tx6480\tx7200\tx7920\tx8640\pardirnatural\partightenfactor0
+
+\f0\fs24 \cf0 <!DOCTYPE html>\
+<html lang="en">\
+<head>\
+    <meta charset="UTF-8">\
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">\
+    <title>Movie Rating Bar</title>\
+    <style>\
+        * \{\
+            margin: 0;\
+            padding: 0;\
+            box-sizing: border-box;\
+        \}\
+\
+        body \{\
+            font-family: 'Arial Black', Arial, sans-serif;\
+            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);\
+            display: flex;\
+            flex-direction: column;\
+            justify-content: center;\
+            align-items: center;\
+            min-height: 100vh;\
+            padding: 20px;\
+            animation: bgShift 10s ease-in-out infinite;\
+        \}\
+\
+        @keyframes bgShift \{\
+            0%, 100% \{\
+                background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);\
+            \}\
+            50% \{\
+                background: linear-gradient(135deg, #1a0f3e, #3d3068, #2d2a4e);\
+            \}\
+        \}\
+\
+        .container \{\
+            width: 100%;\
+            max-width: 800px;\
+        \}\
+\
+        .rating-bar \{\
+            display: flex;\
+            height: 80px;\
+            background: linear-gradient(90deg, #1a1a1a, #2d2d2d, #1a1a1a);\
+            border-radius: 0;\
+            overflow: hidden;\
+            box-shadow: 0 8px 32px rgba(255, 215, 0, 0.5), \
+                        0 0 80px rgba(255, 215, 0, 0.4),\
+                        inset 0 2px 20px rgba(255, 215, 0, 0.1);\
+            border: 3px solid rgba(255, 215, 0, 0.6);\
+            animation: pulse 2s ease-in-out infinite;\
+            position: relative;\
+        \}\
+\
+        .rating-bar::before \{\
+            content: '';\
+            position: absolute;\
+            top: -50%;\
+            left: -50%;\
+            width: 200%;\
+            height: 200%;\
+            background: linear-gradient(45deg, \
+                transparent, \
+                rgba(255, 215, 0, 0.1), \
+                transparent);\
+            animation: shine 3s ease-in-out infinite;\
+        \}\
+\
+        @keyframes shine \{\
+            0% \{\
+                transform: rotate(0deg);\
+            \}\
+            100% \{\
+                transform: rotate(360deg);\
+            \}\
+        \}\
+\
+        @keyframes pulse \{\
+            0%, 100% \{\
+                box-shadow: 0 8px 32px rgba(255, 215, 0, 0.5), \
+                            0 0 80px rgba(255, 215, 0, 0.4),\
+                            inset 0 2px 20px rgba(255, 215, 0, 0.1);\
+                border-color: rgba(255, 215, 0, 0.6);\
+            \}\
+            50% \{\
+                box-shadow: 0 8px 40px rgba(255, 215, 0, 0.8), \
+                            0 0 120px rgba(255, 215, 0, 0.6),\
+                            inset 0 2px 20px rgba(255, 215, 0, 0.2);\
+                border-color: rgba(255, 215, 0, 0.9);\
+            \}\
+        \}\
+\
+        .section \{\
+            display: flex;\
+            align-items: center;\
+            justify-content: center;\
+            position: relative;\
+            padding: 0 20px;\
+        \}\
+\
+        .left-section \{\
+            background: linear-gradient(135deg, #ffd700, #ffed4e, #ffc700, #ffd700);\
+            color: #1a1a1a;\
+            flex: 0 0 120px;\
+            clip-path: polygon(0 0, 100% 0, calc(100% - 20px) 50%, 100% 100%, 0 100%);\
+            padding-right: 30px;\
+            animation: shimmer 2s ease-in-out infinite;\
+            box-shadow: inset 0 0 30px rgba(255, 255, 255, 0.3);\
+            position: relative;\
+            z-index: 1;\
+        \}\
+\
+        @keyframes shimmer \{\
+            0%, 100% \{\
+                filter: brightness(1) saturate(1.2);\
+            \}\
+            50% \{\
+                filter: brightness(1.3) saturate(1.5);\
+            \}\
+        \}\
+\
+        .score \{\
+            font-size: 36px;\
+            font-weight: bold;\
+        \}\
+\
+        .center-section \{\
+            background: linear-gradient(180deg, #1a1a1a, #2d2d2d, #1a1a1a);\
+            flex: 1;\
+            padding: 0 30px;\
+            display: flex;\
+            align-items: center;\
+            justify-content: center;\
+            position: relative;\
+            z-index: 1;\
+        \}\
+\
+        .stars-container \{\
+            display: flex;\
+            gap: 8px;\
+            align-items: center;\
+            justify-content: center;\
+        \}\
+\
+        .star \{\
+            width: 40px;\
+            height: 40px;\
+            position: relative;\
+        \}\
+\
+        .star-bg \{\
+            color: #444;\
+            font-size: 40px;\
+        \}\
+\
+        .star-fill \{\
+            position: absolute;\
+            top: 0;\
+            left: 0;\
+            color: #ffd700;\
+            font-size: 40px;\
+            overflow: hidden;\
+            width: 0%;\
+            filter: drop-shadow(0 0 8px #ffd700);\
+            animation: starGlow 1.5s ease-in-out infinite;\
+        \}\
+\
+        @keyframes starGlow \{\
+            0%, 100% \{\
+                filter: drop-shadow(0 0 8px #ffd700);\
+            \}\
+            50% \{\
+                filter: drop-shadow(0 0 15px #ffd700);\
+            \}\
+        \}\
+\
+        .right-section \{\
+            background: linear-gradient(135deg, #ffd700, #ffed4e, #ffc700, #ffd700);\
+            color: #1a1a1a;\
+            flex: 0 0 240px;\
+            clip-path: polygon(20px 0, 100% 0, 100% 100%, 0 100%, 0 50%);\
+            padding-left: 35px;\
+            flex-direction: column;\
+            gap: 5px;\
+            animation: shimmer 2s ease-in-out infinite;\
+            box-shadow: inset 0 0 30px rgba(255, 255, 255, 0.3);\
+            position: relative;\
+            z-index: 1;\
+        \}\
+\
+        .label \{\
+            font-size: 18px;\
+            font-weight: bold;\
+            letter-spacing: 1px;\
+            text-align: center;\
+        \}\
+\
+        .controls \{\
+            margin-top: 40px;\
+            background: #2a2a2a;\
+            padding: 30px;\
+            border-radius: 0;\
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);\
+        \}\
+\
+        .control-group \{\
+            display: flex;\
+            flex-direction: column;\
+            gap: 15px;\
+        \}\
+\
+        label \{\
+            color: #ffd700;\
+            font-size: 16px;\
+            font-weight: bold;\
+        \}\
+\
+        input[type="range"] \{\
+            width: 100%;\
+            height: 8px;\
+            background: #444;\
+            border-radius: 5px;\
+            outline: none;\
+            -webkit-appearance: none;\
+        \}\
+\
+        input[type="range"]::-webkit-slider-thumb \{\
+            -webkit-appearance: none;\
+            appearance: none;\
+            width: 24px;\
+            height: 24px;\
+            background: #ffd700;\
+            border-radius: 50%;\
+            cursor: pointer;\
+        \}\
+\
+        input[type="range"]::-moz-range-thumb \{\
+            width: 24px;\
+            height: 24px;\
+            background: #ffd700;\
+            border-radius: 50%;\
+            cursor: pointer;\
+            border: none;\
+        \}\
+\
+        .rating-display \{\
+            color: #fff;\
+            font-size: 24px;\
+            font-weight: bold;\
+            text-align: center;\
+        \}\
+    </style>\
+</head>\
+<body>\
+    <div class="container">\
+        <div class="rating-bar">\
+            <div class="section left-section">\
+                <div class="score" id="scoreDisplay">4.0</div>\
+            </div>\
+            <div class="section center-section">\
+                <div class="stars-container" id="starsContainer">\
+                    <div class="star">\
+                        <div class="star-bg">\uc0\u9733 </div>\
+                        <div class="star-fill">\uc0\u9733 </div>\
+                    </div>\
+                    <div class="star">\
+                        <div class="star-bg">\uc0\u9733 </div>\
+                        <div class="star-fill">\uc0\u9733 </div>\
+                    </div>\
+                    <div class="star">\
+                        <div class="star-bg">\uc0\u9733 </div>\
+                        <div class="star-fill">\uc0\u9733 </div>\
+                    </div>\
+                    <div class="star">\
+                        <div class="star-bg">\uc0\u9733 </div>\
+                        <div class="star-fill">\uc0\u9733 </div>\
+                    </div>\
+                    <div class="star">\
+                        <div class="star-bg">\uc0\u9733 </div>\
+                        <div class="star-fill">\uc0\u9733 </div>\
+                    </div>\
+                </div>\
+            </div>\
+            <div class="section right-section">\
+                <div class="label" id="labelDisplay">HIGHLY RECOMMENDED!</div>\
+            </div>\
+        </div>\
+\
+        <div class="controls">\
+            <div class="control-group">\
+                <label for="ratingSlider">Adjust Rating:</label>\
+                <input type="range" id="ratingSlider" min="0.5" max="5" step="0.5" value="4">\
+                <div class="rating-display" id="ratingValue">4.0 / 5.0</div>\
+            </div>\
+        </div>\
+    </div>\
+\
+    <script>\
+        const slider = document.getElementById('ratingSlider');\
+        const scoreDisplay = document.getElementById('scoreDisplay');\
+        const labelDisplay = document.getElementById('labelDisplay');\
+        const ratingValue = document.getElementById('ratingValue');\
+        const stars = document.querySelectorAll('.star-fill');\
+\
+        const labels = \{\
+            0.5: 'TERRIBLE',\
+            1.0: 'TERRIBLE',\
+            1.5: 'POOR',\
+            2.0: 'POOR',\
+            2.5: 'AVERAGE',\
+            3.0: 'AVERAGE',\
+            3.5: 'GOOD TO WATCH',\
+            4.0: 'HIGHLY RECOMMENDED!',\
+            4.5: 'EXCELLENT!',\
+            5.0: 'MASTERPIECE!'\
+        \};\
+\
+        function updateRating(rating) \{\
+            const score = parseFloat(rating);\
+            \
+            // Update score display\
+            scoreDisplay.textContent = score.toFixed(1);\
+            \
+            // Update label\
+            labelDisplay.textContent = labels[score];\
+            \
+            // Update rating value display\
+            ratingValue.textContent = `$\{score.toFixed(1)\} / 5.0`;\
+            \
+            // Update stars\
+            stars.forEach((starFill, index) => \{\
+                const starValue = index + 1;\
+                if (score >= starValue) \{\
+                    // Full star\
+                    starFill.style.width = '100%';\
+                \} else if (score >= starValue - 0.5) \{\
+                    // Half star\
+                    starFill.style.width = '50%';\
+                \} else \{\
+                    // Empty star\
+                    starFill.style.width = '0%';\
+                \}\
+            \});\
+        \}\
+\
+        slider.addEventListener('input', (e) => \{\
+            updateRating(e.target.value);\
+        \});\
+\
+        // Initialize with default value\
+        updateRating(4.0);\
+    </script>\
+</body>\
+</html>}
